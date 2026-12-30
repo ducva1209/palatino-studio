@@ -1,0 +1,5 @@
+# private originals and working files never go into git
+_source/
+_sheets/
+report.json
+__pycache__/
