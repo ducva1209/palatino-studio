@@ -5,6 +5,7 @@ Inputs
   --tj   my-travel-journal/public/photos (albums.json + .webp), read only
   --exclude  text file, one photo id per line (# comments), photos to leave out
 Outputs (in --out, default site/)
+  photos/s/<id>.webp  (long edge 640, phone grid)
   photos/m/<id>.webp  (long edge 1200, grid)
   photos/l/<id>.webp  (long edge 2048, lightbox)
   photos.json         [{id,w,h,date,place,src}] newest first
@@ -143,11 +144,12 @@ def main():
 
     os.makedirs(os.path.join(args.out, 'photos', 'm'), exist_ok=True)
     os.makedirs(os.path.join(args.out, 'photos', 'l'), exist_ok=True)
+    os.makedirs(os.path.join(args.out, 'photos', 's'), exist_ok=True)
     out = []
     for c in kept:
         im = c.pop('im').convert('RGB')
         w, h = im.size
-        for sub, edge, q in (('l', 2048, 82), ('m', 1200, 78)):
+        for sub, edge, q in (('l', 2048, 82), ('m', 1200, 78), ('s', 640, 74)):
             dst = os.path.join(args.out, 'photos', sub, c['id'] + '.webp')
             if not os.path.exists(dst):
                 cp = im.copy()
@@ -160,7 +162,7 @@ def main():
     out.sort(key=lambda x: x['date'] or (f"{x['year']}-00" if x['year'] else ''), reverse=True)
     # remove stale files from earlier runs
     ids = {o['id'] for o in out}
-    for sub in ('m', 'l'):
+    for sub in ('s', 'm', 'l'):
         d = os.path.join(args.out, 'photos', sub)
         for fn in os.listdir(d):
             if fn[:-5] not in ids:
