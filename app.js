@@ -64,7 +64,7 @@
     img.height = p.h;
     img.alt = b.getAttribute('aria-label');
     img.sizes = '(max-width: 900px) 50vw, (max-width: 1500px) 33vw, 25vw';
-    img.srcset = `${src(p, 'm')} 1200w, ${src(p, 'l')} 2048w`;
+    img.srcset = `${src(p, 's')} 640w, ${src(p, 'm')} 1200w, ${src(p, 'l')} 2048w`;
     img.src = src(p, 'm');
     const done = () => img.classList.add('ok');
     if (img.complete) done(); else { img.onload = done; img.onerror = done; }
@@ -222,7 +222,7 @@
   });
 
   /* ---------- boot ---------- */
-  fetch('photos.json?v=4').then((r) => r.json()).then((data) => {
+  fetch('photos.json?v=5').then((r) => r.json()).then((data) => {
     photos = data;
     buildGroups();
     buildYears();
