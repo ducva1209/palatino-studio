@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#ffffff">
+<title>Palatino Studio</title>
+<meta name="description" content="Palatino Studio — album ảnh theo năm, tháng và nơi đã đến.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="./" aria-label="Palatino Studio">Palatino <span>Studio</span></a>
+  <nav class="years" id="years" aria-label="Năm"></nav>
+</header>
+
+<main id="gallery" aria-live="polite"></main>
+<div id="sentinel" aria-hidden="true"></div>
+
+<footer class="foot">
+  <span class="logo small">Palatino <span>Studio</span></span>
+  <span id="count"></span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh" hidden>
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Đóng">&times;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Ảnh trước">&#8249;</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Ảnh sau">&#8250;</button>
+  <div class="lb-cap"><span id="lbCap"></span><span id="lbNum"></span></div>
+</div>
+
+<script src="app.js?v=4" defer></script>
+</body>
+</html>
